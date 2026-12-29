@@ -26,6 +26,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -40,7 +41,7 @@ private val Lit = Color(0xFFF9F6EF)
 private val Shade = Color(0xFF8C8577)
 private val Deep = Color(0xFF3A352E)
 
-val Pixel = FontFamily(Font(R.font.vt323))
+val Serif = FontFamily(Font(R.font.source_serif_regular), Font(R.font.source_serif_semibold, FontWeight.SemiBold))
 
 /** Two-step edges that make a panel stand out, or look pressed in. */
 fun Modifier.bevel(raised: Boolean = true, face: Color = Sand) = drawBehind {

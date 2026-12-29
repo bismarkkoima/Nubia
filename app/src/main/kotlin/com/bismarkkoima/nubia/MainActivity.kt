@@ -43,8 +43,12 @@ private val colors = lightColorScheme(
 )
 
 private val type = Typography().run {
-    fun pixel(t: TextStyle, size: Int) = t.copy(fontFamily = Pixel, fontWeight = FontWeight.Normal, fontSize = size.sp, lineHeight = size.sp, letterSpacing = 0.sp)
-    copy(titleMedium = pixel(titleMedium, 24), labelLarge = pixel(labelLarge, 20), labelMedium = pixel(labelMedium, 18))
+    fun serif(t: TextStyle, size: Int, weight: FontWeight = FontWeight.Normal) =
+        t.copy(fontFamily = Serif, fontWeight = weight, fontSize = size.sp, letterSpacing = 0.sp)
+    copy(
+        titleMedium = serif(titleMedium, 18, FontWeight.SemiBold), labelLarge = serif(labelLarge, 15), labelMedium = serif(labelMedium, 13),
+        bodyLarge = serif(bodyLarge, 16), bodyMedium = serif(bodyMedium, 15), bodySmall = serif(bodySmall, 13),
+    )
 }
 
 class MainActivity : ComponentActivity() {

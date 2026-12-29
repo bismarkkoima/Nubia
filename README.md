@@ -36,7 +36,11 @@ Open this folder in Android Studio, or with the Android SDK installed:
 
 ## Fonts
 
-VT323, under the SIL Open Font License. The licence is in `app/src/main/assets`.
+Source Serif 4 for the interface and VT323 for retro stamps, both under the SIL Open Font License. The licences are in `app/src/main/assets`.
+
+## Home screen picture
+
+`tools/wallpaper.py` draws it from maths alone, with no source photo.
 
 ## Limits
 

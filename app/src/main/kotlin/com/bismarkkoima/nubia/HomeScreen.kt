@@ -20,10 +20,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.FilterQuality
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.bismarkkoima.nubia.core.*
 
@@ -50,7 +49,7 @@ fun HomeScreen(model: EditorModel) {
     val batch = manyPhotosPicker(50) { uris -> batchLook?.let { model.batch(it, uris) } }
 
     Box(Modifier.fillMaxSize()) {
-        Wallpaper(Modifier.fillMaxSize())
+        Image(painterResource(R.drawable.desert), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         Column(
             Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), Arrangement.Bottom, Alignment.CenterHorizontally,
         ) {
@@ -79,38 +78,6 @@ private fun HomeRow(icon: ImageVector, label: String, primary: Boolean = false, 
         Icon(icon, null)
         Text(label, Modifier.padding(start = 12.dp).weight(1f), style = MaterialTheme.typography.titleMedium)
     }
-}
-
-/** A blocky desert dusk, drawn on a coarse grid like an old desktop picture. */
-@Composable
-private fun Wallpaper(modifier: Modifier) {
-    val picture = remember { wallpaper(120, 260).toBitmap().asImageBitmap() }
-    Image(picture, null, modifier, contentScale = ContentScale.Crop, filterQuality = FilterQuality.None)
-}
-
-private fun wallpaper(w: Int, h: Int): com.bismarkkoima.nubia.core.Image {
-    val sky = intArrayOf(0x1D2560, 0x34357C, 0x5A4589, 0x8E5487, 0xC4677A, 0xE8875F, 0xF5AE55, 0xF9CF7A)
-    val img = com.bismarkkoima.nubia.core.Image(w, h)
-    val ground = h * .56f
-    class Pyramid(val x: Float, val top: Float, val half: Float, val light: Int, val dark: Int)
-    val pyramids = listOf(
-        Pyramid(w * .22f, ground - 34, 17f, 0x8A4A3A, 0x5E2F2B), Pyramid(w * .5f, ground - 62, 30f, 0xD9693A, 0x8E3A22), Pyramid(w * .8f, ground - 40, 20f, 0xE9B86A, 0xA9743F),
-    )
-    for (y in 0 until h) for (x in 0 until w) {
-        // Alternate pixels between two bands give the dithered steps.
-        val band = y / ground * (sky.size - 1) + if ((x + y) % 2 == 0) .25f else -.25f
-        var c = sky[band.toInt().coerceIn(sky.indices)]
-        val sx = x - w * .74f
-        val sy = y - ground * .42f
-        if (sx * sx + sy * sy < 81) c = 0xFFE9B0
-        for (p in pyramids) {
-            val t = (y - p.top) / (ground - p.top)
-            if (y < ground && t >= 0 && kotlin.math.abs(x - p.x) <= p.half * t) c = if (x - p.x < p.half * t * .3f) p.light else p.dark
-        }
-        if (y >= ground) c = if ((x * 3 + y * 7) % 11 == 0) 0xC98A4B else if (y < ground + 5) 0xE0A65C else 0xD69850
-        img.px[y * w + x] = c or 0xFF000000.toInt()
-    }
-    return img
 }
 
 @Composable
