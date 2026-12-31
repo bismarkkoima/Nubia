@@ -143,7 +143,7 @@ class LooksAndCollageTest : AppTestBase() {
 class StickerTest : AppTestBase() {
     @Test fun everyStickerOpens() {
         val book = StickerBook(rule.activity)
-        assertTrue(book.packs.size >= 15)
+        assertTrue(book.packs.size >= 20)
         val all = book.packs.flatMap { it.stickers }
         assertEquals(all.size, all.map { it.id }.toSet().size)
         for (s in all) {
@@ -158,11 +158,11 @@ class StickerTest : AppTestBase() {
     @Test fun trayAddsAndStars() {
         openPhoto()
         tool("Stickers")
-        rule.onNodeWithContentDescription("Layered flower").performClick()
+        rule.onNodeWithContentDescription("Red lipstick").performClick()
         settle()
         val before = model.shown
         rule.onNodeWithContentDescription("Next pack").performClick()
-        rule.onNodeWithContentDescription("Puffy dinosaur").performClick()
+        rule.onNodeWithContentDescription("Kezia").performClick()
         settle()
         assertNotSame(before, model.shown)
         rule.onNodeWithTag("packs").performScrollToNode(hasText("Fashion dolls"))
@@ -170,13 +170,15 @@ class StickerTest : AppTestBase() {
         rule.onNodeWithContentDescription("Zuri").performClick()
         rule.onNodeWithContentDescription("Star Zuri").performClick()
         shot("stickers")
-        assertEquals(listOf("groovy/layered-flower", "puffy/puffy-dinosaur", "fashion-dolls/zuri"), (model.active as Layers).layers.map { (it.content as StickerContent).id })
-        rule.onNodeWithTag("packs").performScrollToNode(hasText("Matatu"))
-        rule.onNodeWithText("Matatu").performClick()
-        // Pictures load in the background, several at once.
-        val matatu = model.stickers.packs.first { it.name == "Matatu" }.stickers.take(8)
-        rule.waitUntil(20_000) { matatu.all { model.stickers.cachedThumb(it.id) != null } }
-        shot("stickers-matatu")
+        assertEquals(listOf("glam/red-lipstick", "fashion-dolls/kezia", "fashion-dolls/zuri"), (model.active as Layers).layers.map { (it.content as StickerContent).id })
+        for (name in listOf("Glam", "Glam girls", "Gadgets", "Aero", "Scrapbook", "Toy box")) {
+            rule.onNodeWithTag("packs").performScrollToNode(hasText(name))
+            rule.onNodeWithText(name).performClick()
+            // Pictures load in the background, several at once.
+            val first = model.stickers.packs.first { it.name == name }.stickers.take(8)
+            rule.waitUntil(20_000) { first.all { model.stickers.cachedThumb(it.id) != null } }
+            shot("stickers-" + name.lowercase().replace(' ', '-'))
+        }
         rule.onNodeWithContentDescription("Starred stickers").performClick()
         rule.onNodeWithContentDescription("Zuri").assertExists()
         settle()

@@ -1,151 +1,140 @@
-# Groovy	1975–79
-groovy/layered-flower	Layered flower
-groovy/sunset-stripes	Sunset stripes
-groovy/rainbow-and-clouds	Rainbow and clouds
-groovy/toadstool	Toadstool
-groovy/roller-skate	Roller skate
-groovy/mirror-ball	Mirror ball
-groovy/vinyl-record	Vinyl record
-groovy/camper-van	Camper van
-groovy/peace-flower	Peace flower
-groovy/moth	Moth
-groovy/sleepy-sun	Sleepy sun
-groovy/far-out	Far out
-# Puffy	1979–86
-puffy/puffy-dinosaur	Puffy dinosaur
-puffy/puffy-whale	Puffy whale
-puffy/puffy-strawberry	Puffy strawberry
-puffy/puffy-rainbow	Puffy rainbow
-puffy/puffy-ice-cream	Puffy ice cream
-puffy/puffy-elephant	Puffy elephant
-puffy/puffy-giraffe	Puffy giraffe
-puffy/puffy-star	Puffy star
-puffy/puffy-car	Puffy car
-puffy/puffy-duck	Puffy duck
-puffy/puffy-heart	Puffy heart
-puffy/puffy-saturn	Puffy saturn
-# Scratch & sniff	1977–87
-scratch-sniff/mango-sticker	Mango sticker
-scratch-sniff/pineapple-sticker	Pineapple sticker
-scratch-sniff/popcorn-sticker	Popcorn sticker
-scratch-sniff/banana-sticker	Banana sticker
-scratch-sniff/grape-sticker	Grape sticker
-scratch-sniff/melon-sticker	Melon sticker
-scratch-sniff/coffee-sticker	Coffee sticker
-scratch-sniff/lemon-sticker	Lemon sticker
-scratch-sniff/gold-star	Gold star
-scratch-sniff/full-marks	Full marks
-scratch-sniff/neat-work	Neat work
-scratch-sniff/super-reader	Super reader
-# Prism foil	1982–92
-prism-foil/prism-heart	Prism heart
-prism-foil/prism-star	Prism star
-prism-foil/prism-bolt	Prism bolt
-prism-foil/prism-gem	Prism gem
-prism-foil/prism-moon	Prism moon
-prism-foil/prism-eye	Prism eye
-prism-foil/prism-palms	Prism palms
-prism-foil/prism-rocket	Prism rocket
-prism-foil/prism-lion	Prism lion
-prism-foil/prism-dolphin	Prism dolphin
-prism-foil/prism-cobra	Prism cobra
-prism-foil/prism-crown	Prism crown
-# Gadgets	1979–2007
-gadgets/mixtape	Mixtape
-gadgets/boombox	Boombox
-gadgets/television	Television
-gadgets/beige-computer	Beige computer
-gadgets/floppy-disk	Floppy disk
-gadgets/handheld-game	Handheld game
-gadgets/joystick	Joystick
-gadgets/instant-camera	Instant camera
-gadgets/brick-phone	Brick phone
-gadgets/flip-phone	Flip phone
-gadgets/music-player	Music player
-gadgets/compact-disc	Compact disc
-# Pixels	1985–99
-pixels/pixel-heart	Pixel heart
-pixels/pixel-cherries	Pixel cherries
-pixels/pixel-star	Pixel star
-pixels/pixel-coin	Pixel coin
-pixels/pixel-sword	Pixel sword
-pixels/pixel-potion	Pixel potion
-pixels/pixel-cat	Pixel cat
-pixels/pixel-hourglass	Pixel hourglass
-pixels/pixel-pointer	Pixel pointer
-pixels/pixel-flower	Pixel flower
-pixels/pixel-visitor	Pixel visitor
-pixels/pixel-crown	Pixel crown
-# Neon	1988–97
-neon/squiggle-party	Squiggle party
-neon/alien	Alien
-neon/yin-yang	Yin yang
-neon/eight-ball	Eight ball
-neon/rad	Rad
-neon/check-wave	Check wave
-neon/surf-wave	Surf wave
-neon/lava-lamp	Lava lamp
-neon/cool-shades	Cool shades
-neon/neon-sign	Neon sign
-neon/splat	Splat
-neon/spinning-top	Spinning top
-# Photo booth	1995–2006
-photo-booth/giraffe-heart	Giraffe heart
-photo-booth/zebra-heart	Zebra heart
-photo-booth/cow-star	Cow star
-photo-booth/denim-star	Denim star
-photo-booth/denim-pocket	Denim pocket
-photo-booth/glitter-lips	Glitter lips
-photo-booth/satin-bow	Satin bow
-photo-booth/glitter-star	Glitter star
-photo-booth/glitter-butterfly	Glitter butterfly
-photo-booth/best-friends	Best friends
-photo-booth/heart-eyes-sun	Heart eyes sun
-photo-booth/sparkles	Sparkles
+# Glam	1995–2008
+glam/red-lipstick	Red lipstick
+glam/nail-polish	Nail polish
+glam/heart-sunglasses	Heart sunglasses
+glam/pink-handbag	Pink handbag
+glam/perfume	Perfume
+glam/butterfly-clip	Butterfly clip
+glam/powder-compact	Powder compact
+glam/lip-gloss	Lip gloss
+glam/scrunchie	Scrunchie
+glam/heart-locket	Heart locket
+glam/swirl-lolly	Swirl lolly
+glam/satin-bow	Satin bow
+glam/platform-heel	Platform heel
 # Fashion dolls	1998–2008
 fashion-dolls/zuri	Zuri
 fashion-dolls/kezia	Kezia
+fashion-dolls/nia-in-red	Nia in red
 fashion-dolls/amina	Amina
+fashion-dolls/roxy-on-skates	Roxy on skates
 fashion-dolls/lulu	Lulu
-fashion-dolls/lip-gloss	Lip gloss
-fashion-dolls/nail-polish	Nail polish
-fashion-dolls/platform-shoe	Platform shoe
-fashion-dolls/mini-handbag	Mini handbag
-fashion-dolls/secret-diary	Secret diary
-fashion-dolls/tiara	Tiara
-fashion-dolls/butterfly-clips	Butterfly clips
-fashion-dolls/glam-mirror	Glam mirror
-fashion-dolls/perfume	Perfume
-fashion-dolls/diva	Diva
-# Chrome 2000	1997–2004
-chrome-2000/chrome-heart	Chrome heart
-chrome-2000/chrome-star	Chrome star
-chrome-2000/chrome-flare	Chrome flare
-chrome-2000/chrome-butterfly	Chrome butterfly
-chrome-2000/liquid-blob	Liquid blob
-chrome-2000/orbit-globe	Orbit globe
-chrome-2000/tribal-flame	Tribal flame
-chrome-2000/gel-button	Gel button
-chrome-2000/gel-heart	Gel heart
-chrome-2000/gel-flower	Gel flower
-chrome-2000/soap-bubbles	Soap bubbles
-chrome-2000/year-2000	Year 2000
+fashion-dolls/agent-stella	Agent Stella
+fashion-dolls/coco	Coco
+# Glam girls	1995–2009
+glam-girls/runway-walk	Runway walk
+glam-girls/secret-agent	Secret agent
+glam-girls/armchair-glamour	Armchair glamour
+glam-girls/evening-gown	Evening gown
+glam-girls/roller-girl	Roller girl
+glam-girls/flip-phone-call	Flip phone call
+# Gadgets	1978–2005
+gadgets/mix-tape	Mix tape
+gadgets/boombox	Boombox
+gadgets/pink-flip-phone	Pink flip phone
+gadgets/instant-camera	Instant camera
+gadgets/handheld-game	Handheld game
+gadgets/shiny-disc	Shiny disc
+gadgets/wooden-tv	Wooden TV
+gadgets/joystick	Joystick
+gadgets/home-video-tape	Home video tape
+gadgets/headphones	Headphones
+gadgets/pager	Pager
+gadgets/dial-telephone	Dial telephone
+gadgets/camcorder	Camcorder
+# Aero	2004–2010
+aero/glass-butterfly	Glass butterfly
+aero/fish-bowl	Fish bowl
+aero/glossy-goldfish	Glossy goldfish
+aero/dewy-leaf	Dewy leaf
+aero/bright-globe	Bright globe
+aero/water-ring-game	Water ring game
+aero/glossy-sun	Glossy sun
+aero/weather	Weather
+aero/chat-pals	Chat pals
+aero/glossy-speech	Glossy speech
+aero/pocket-player	Pocket player
+aero/water-drop	Water drop
+# Scrapbook	1990–2010
+scrapbook/push-pin	Push pin
+scrapbook/masking-tape	Masking tape
+scrapbook/taped-corner	Taped corner
+scrapbook/hologram-tape	Hologram tape
+scrapbook/torn-note	Torn note
+scrapbook/notebook-page	Notebook page
+scrapbook/paper-clip	Paper clip
+scrapbook/blank-instant-photo	Blank instant photo
+scrapbook/binder-clip	Binder clip
+scrapbook/gingham-tape	Gingham tape
+scrapbook/luggage-tag	Luggage tag
+scrapbook/ticket-stub	Ticket stub
+scrapbook/wax-seal	Wax seal
+scrapbook/safety-pin	Safety pin
 # Toy box	1975–2005
 toy-box/teddy-bear	Teddy bear
 toy-box/tin-robot	Tin robot
-toy-box/wire-car	Wire car
-toy-box/alphabet-blocks	Alphabet blocks
-toy-box/yo-yo	Yo-yo
+toy-box/star-yo-yo	Star yo-yo
+toy-box/glass-marbles	Glass marbles
+toy-box/letter-blocks	Letter blocks
+toy-box/spinning-top	Spinning top
+toy-box/rubber-duck	Rubber duck
+toy-box/matatu-van	Matatu van
 toy-box/rainbow-spring	Rainbow spring
-toy-box/rocking-horse	Rocking horse
-toy-box/marbles	Marbles
-toy-box/paper-kite	Paper kite
-toy-box/snakes-and-ladders	Snakes and ladders
-toy-box/jack-in-the-box	Jack in the box
-toy-box/swirl-lollipop	Swirl lollipop
-toy-box/wooden-train	Wooden train
-toy-box/toy-dinosaur	Toy dinosaur
-toy-box/bubble-wand	Bubble wand
+toy-box/gumball-machine	Gumball machine
+toy-box/pinwheel	Pinwheel
+toy-box/kite	Kite
+# Groovy	1975–1982
+groovy/disco-ball	Disco ball
+groovy/daisy	Daisy
+groovy/mushroom	Mushroom
+groovy/peace-pendant	Peace pendant
+groovy/soul-record	Soul record
+groovy/lava-lamp	Lava lamp
+groovy/roller-skate	Roller skate
+groovy/guitar	Guitar
+groovy/rainbow	Rainbow
+# Rhinestones	1998–2008
+rhinestones/stone-heart	Stone heart
+rhinestones/stone-star	Stone star
+rhinestones/open-heart	Open heart
+rhinestones/stone-lips	Stone lips
+rhinestones/stone-butterfly	Stone butterfly
+rhinestones/stone-cherries	Stone cherries
+rhinestones/stone-crown	Stone crown
+rhinestones/babe	Babe
+rhinestones/love	Love
+rhinestones/two-thousand-four	Two thousand four
+rhinestones/big-gem	Big gem
+rhinestones/gem-strip	Gem strip
+# Liquid chrome	1997–2004
+liquid-chrome/chrome-heart	Chrome heart
+liquid-chrome/chrome-star	Chrome star
+liquid-chrome/chrome-butterfly	Chrome butterfly
+liquid-chrome/chrome-sparkle	Chrome sparkle
+liquid-chrome/chrome-blob	Chrome blob
+liquid-chrome/chrome-tribal	Chrome tribal
+liquid-chrome/two-thousand	Two thousand
+liquid-chrome/dripping-heart	Dripping heart
+# Foil balloons	1980–2010
+foil-balloons/pink-heart-balloon	Pink heart balloon
+foil-balloons/gold-star-balloon	Gold star balloon
+foil-balloons/silver-moon-balloon	Silver moon balloon
+foil-balloons/love-balloon	Love balloon
+foil-balloons/party-balloon	Party balloon
+foil-balloons/cute-balloon	Cute balloon
+foil-balloons/lightning-balloon	Lightning balloon
+foil-balloons/flower-balloon	Flower balloon
+# Desktop	1992–2004
+desktop/warning-sign	Warning sign
+desktop/arrow-pointer	Arrow pointer
+desktop/hand-pointer	Hand pointer
+desktop/folder	Folder
+desktop/waste-basket	Waste basket
+desktop/love-mail	Love mail
+desktop/speech-bubble	Speech bubble
+desktop/hello-window	Hello window
+desktop/beige-keyboard	Beige keyboard
+desktop/floppy-disk	Floppy disk
 # Matatu	1985–2010
 matatu/matatu	Matatu
 matatu/pole-pole	Pole pole
@@ -159,19 +148,58 @@ matatu/city-skyline	City skyline
 matatu/express-arrow	Express arrow
 matatu/lion-of-the-road	Lion of the road
 matatu/blessed	Blessed
-# Shop labels	1975–2005
-shop-labels/price-gun-tag	Price gun tag
-shop-labels/half-price-burst	Half price burst
-shop-labels/fruit-label	Fruit label
-shop-labels/banana-boat-label	Banana boat label
-shop-labels/fragile	Fragile
-shop-labels/name-badge	Name badge
-shop-labels/air-mail	Air mail
-shop-labels/barcode	Barcode
-shop-labels/rental-label	Rental label
-shop-labels/quality-seal	Quality seal
-shop-labels/sticky-tape	Sticky tape
-shop-labels/new-flash	New flash
+# Neon	1988–97
+neon/squiggle-party	Squiggle party
+neon/alien	Alien
+neon/yin-yang	Yin yang
+neon/eight-ball	Eight ball
+neon/rad	Rad
+neon/check-wave	Check wave
+neon/surf-wave	Surf wave
+neon/lava-lamp	Lava lamp
+neon/cool-shades	Cool shades
+neon/neon-sign	Neon sign
+neon/splat	Splat
+neon/spinning-top	Spinning top
+# Prism foil	1982–92
+prism-foil/prism-heart	Prism heart
+prism-foil/prism-star	Prism star
+prism-foil/prism-bolt	Prism bolt
+prism-foil/prism-gem	Prism gem
+prism-foil/prism-moon	Prism moon
+prism-foil/prism-eye	Prism eye
+prism-foil/prism-palms	Prism palms
+prism-foil/prism-rocket	Prism rocket
+prism-foil/prism-lion	Prism lion
+prism-foil/prism-dolphin	Prism dolphin
+prism-foil/prism-cobra	Prism cobra
+prism-foil/prism-crown	Prism crown
+# Photo booth	1995–2006
+photo-booth/giraffe-heart	Giraffe heart
+photo-booth/zebra-heart	Zebra heart
+photo-booth/cow-star	Cow star
+photo-booth/denim-star	Denim star
+photo-booth/denim-pocket	Denim pocket
+photo-booth/glitter-lips	Glitter lips
+photo-booth/satin-bow	Satin bow
+photo-booth/glitter-star	Glitter star
+photo-booth/glitter-butterfly	Glitter butterfly
+photo-booth/best-friends	Best friends
+photo-booth/heart-eyes-sun	Heart eyes sun
+photo-booth/sparkles	Sparkles
+# Scratch & sniff	1977–87
+scratch-sniff/mango-sticker	Mango sticker
+scratch-sniff/pineapple-sticker	Pineapple sticker
+scratch-sniff/popcorn-sticker	Popcorn sticker
+scratch-sniff/banana-sticker	Banana sticker
+scratch-sniff/grape-sticker	Grape sticker
+scratch-sniff/melon-sticker	Melon sticker
+scratch-sniff/coffee-sticker	Coffee sticker
+scratch-sniff/lemon-sticker	Lemon sticker
+scratch-sniff/gold-star	Gold star
+scratch-sniff/full-marks	Full marks
+scratch-sniff/neat-work	Neat work
+scratch-sniff/super-reader	Super reader
 # Pressed flowers	1980–2005
 pressed-flowers/garden-rose	Garden rose
 pressed-flowers/cream-rose	Cream rose
@@ -185,6 +213,32 @@ pressed-flowers/bird-of-paradise	Bird of paradise
 pressed-flowers/hydrangea-bits	Hydrangea bits
 pressed-flowers/acacia	Acacia
 pressed-flowers/aloe	Aloe
+# Shop labels	1975–2005
+shop-labels/price-gun-tag	Price gun tag
+shop-labels/half-price-burst	Half price burst
+shop-labels/fruit-label	Fruit label
+shop-labels/banana-boat-label	Banana boat label
+shop-labels/fragile	Fragile
+shop-labels/name-badge	Name badge
+shop-labels/air-mail	Air mail
+shop-labels/barcode	Barcode
+shop-labels/rental-label	Rental label
+shop-labels/quality-seal	Quality seal
+shop-labels/sticky-tape	Sticky tape
+shop-labels/new-flash	New flash
+# Pixels	1985–99
+pixels/pixel-heart	Pixel heart
+pixels/pixel-cherries	Pixel cherries
+pixels/pixel-star	Pixel star
+pixels/pixel-coin	Pixel coin
+pixels/pixel-sword	Pixel sword
+pixels/pixel-potion	Pixel potion
+pixels/pixel-cat	Pixel cat
+pixels/pixel-hourglass	Pixel hourglass
+pixels/pixel-pointer	Pixel pointer
+pixels/pixel-flower	Pixel flower
+pixels/pixel-visitor	Pixel visitor
+pixels/pixel-crown	Pixel crown
 # Old web	1996–2010
 old-web/under-construction	Under construction
 old-web/best-viewed-badge	Best viewed badge

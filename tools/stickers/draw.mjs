@@ -1,4 +1,5 @@
-// Draws every sticker in the app from code. No picture, photo or existing sticker is used as a source.
+// Draws the flat sticker packs from code: signs, letters, pixels and paper. tools/stickers3d renders the others.
+// No picture, photo or existing sticker is used as a source.
 //   npm install playwright, and @fontsource/<name> for each name in FONTS below
 //   node draw.mjs <folder with node_modules> ../../app/src/main/assets/stickers [sheet.png]
 import { createRequire } from 'node:module'
@@ -32,7 +33,11 @@ if (new Set(jobs.map(j => j.id)).size !== jobs.length) throw new Error('two stic
 
 const { chromium } = createRequire(import.meta.url)('playwright')
 const browser = await chromium.launch()
-rmSync(out, { recursive: true, force: true })
+// Packs from tools/stickers3d stay in front; only the ones drawn here are replaced.
+const mine = new Set(index.filter(l => l.startsWith('# ')).map(l => l.split('\t')[0]))
+let kept = []
+try { let keep = false; for (const l of readFileSync(join(out, 'index.txt'), 'utf8').split('\n').filter(Boolean)) { if (l.startsWith('# ')) keep = !mine.has(l.split('\t')[0]); if (keep) kept.push(l) } } catch { /* the first run */ }
+for (const p of packs()) rmSync(join(out, slug(p.name)), { recursive: true, force: true })
 const results = {}
 await Promise.all(Array.from({ length: 3 }, async (_, w) => {
   const page = await browser.newPage({ viewport: { width: SIZE, height: SIZE } })
@@ -61,7 +66,7 @@ await Promise.all(Array.from({ length: 3 }, async (_, w) => {
     results[id] = r.data
   }
 }))
-writeFileSync(join(out, 'index.txt'), index.join('\n') + '\n')
+writeFileSync(join(out, 'index.txt'), [...kept, ...index].join('\n') + '\n')
 
 if (sheet) {
   const only = process.env.PACKS?.split(',')

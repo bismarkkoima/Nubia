@@ -11,8 +11,9 @@ A photo editor for Android 10 and later, by bismarkkoima. It has the tool set of
 - **Fix:** selective, brush, healing, portrait, crop, rotate, perspective
 - **Style:** HDR, drama, glow, film, vintage, retro, grunge, black & white, noir
 - **Retro 95:** 16 colours, 1-bit, handheld, pixels, JPEG crush, tube screen, glitch, desktop-window and postage-stamp frames
-- **Stickers:** 263 original stickers in 17 packs, in the styles of 1975 to 2010: vinyl, puffy, scratch and sniff, prism foil,
-  chrome, matatu art, fashion dolls, toys and more. Star the ones you like to find them again.
+- **Stickers:** 311 original stickers in 23 packs, in the styles of 1975 to 2010. Most are rendered in 3D with real light and
+  materials: glam, dolls, gadgets, glossy aero, scrapbook, toys, rhinestones, chrome and foil balloons. Others are flat prints: matatu
+  slogans, neon, prism foil, pixels and letters. Star the ones you like to find them again.
 - **Add:** text, emoji, retro stamps, photo layers with eight blend modes, patterns, double exposure, frames
 - **Background:** finds people on the phone, then blurs, recolours, replaces or cuts out what is behind them. A brush
   corrects the edges, and also works for things that are not people.
@@ -42,9 +43,9 @@ Source Serif 4 for the interface and VT323 for retro stamps, both under the SIL 
 
 ## Stickers
 
-`tools/stickers` draws every sticker from code, with no picture used as a source. The characters, names and brands on them are
-invented. The lettering uses fonts under the SIL Open Font License. To add one, add a line to a pack and run `draw.mjs`,
-which also writes the index that the app reads.
+`tools/stickers3d` models and renders the 3D stickers with Blender's Python package, and `tools/stickers` draws the flat ones. Both
+work from code, with no picture, scan or model used as a source, and both update the index that the app reads. The characters, names
+and brands on the stickers are invented. The lettering uses fonts under the SIL Open Font License.
 
 ## Home screen picture
 
