@@ -406,13 +406,13 @@ private fun BackgroundOptions(model: EditorModel, op: Background, s: ToolState) 
     StrokeOptions(s, "Keep", "Remove", op.strokes) { model.update(op.copy(strokes = it)) }
 }
 
-private val stickers = listOf("❤️", "🔥", "✨", "😂", "😍", "😎", "🥳", "🙏", "👑", "🌍", "🌞", "🌙", "⭐", "🌈", "🌸", "🌴", "🦁", "🦒", "🐘", "🦋", "⚽", "🎵", "🎉", "📍", "💯", "✅", "➡️", "💬")
+private val spots = listOf(0f to 0f, -.28f to -.25f, .28f to .25f, .28f to -.25f, -.28f to .25f, 0f to -.3f, 0f to .3f, -.3f to 0f, .3f to 0f)
 
 @Composable
 private fun LayerOptions(model: EditorModel, op: Layers, s: ToolState) {
     var typing by remember { mutableStateOf(model.layerPrompt == "text") }
     var editText by remember { mutableStateOf(false) }
-    var stickerSheet by remember { mutableStateOf(model.layerPrompt == "sticker") }
+    var stickerTray by remember { mutableStateOf(model.layerPrompt == "sticker") }
     var stampSheet by remember { mutableStateOf(model.layerPrompt == "stamp") }
     LaunchedEffect(Unit) { model.layerPrompt = null }
     fun add(l: Layer) {
@@ -420,11 +420,20 @@ private fun LayerOptions(model: EditorModel, op: Layers, s: ToolState) {
         s.selected = now.layers.size
         model.update(now.copy(layers = now.layers + l))
     }
+    if (stickerTray) {
+        // Each new sticker lands a little away from the last, so that none hides another.
+        fun stick(c: LayerContent, width: Float) {
+            val n = (model.active as? Layers)?.layers?.size ?: 0
+            add(Layer(c, x = .5f + spots[n % spots.size].first, y = .5f + spots[n % spots.size].second, width = width))
+        }
+        StickerTray(model, { stick(StickerContent(it), .3f * model.stickers.shape(it)) }, { stick(TextContent(it), .22f) }) { stickerTray = false }
+        return
+    }
     val pick = photoPicker { uri -> model.addAsset(uri) { add(Layer(PhotoContent(it), width = .6f)) } }
     ScrollRow {
         Btn95(pick) { Text("Add photo") }
         Btn95({ typing = true }) { Text("Add text") }
-        Btn95({ stickerSheet = true }) { Text("Add sticker") }
+        Btn95({ stickerTray = true }) { Text("Add sticker") }
         Btn95({ stampSheet = true }) { Text("Add stamp") }
     }
     val l = op.layers.getOrNull(s.selected)
@@ -432,7 +441,7 @@ private fun LayerOptions(model: EditorModel, op: Layers, s: ToolState) {
     else {
         fun set(n: Layer, drag: Boolean = false) = model.update(op.copy(layers = op.layers.replaced(s.selected, n)), drag)
         if (op.layers.size > 1) Chips(op.layers.indices.toList(), s.selected, { i ->
-            when (val c = op.layers[i].content) { is TextContent -> c.text.take(12); is PhotoContent -> "Photo ${i + 1}" }
+            when (val c = op.layers[i].content) { is TextContent -> c.text.take(12); is PhotoContent -> "Photo ${i + 1}"; is StickerContent -> model.stickers.label(c.id) }
         }) { s.selected = it }
         val done: () -> Unit = { model.active?.let { model.update(it) } }
         LabelledSlider("Opacity", l.opacity, 0f, 100f, done) { set(l.copy(opacity = it), true) }
@@ -466,9 +475,6 @@ private fun LayerOptions(model: EditorModel, op: Layers, s: ToolState) {
                 add(Layer(TextContent(t.text, t.color.toInt(), PIXEL_FONT, t.label), x = .7f, y = .88f, width = .42f))
             }, Modifier.fillMaxWidth()) { Text(t.text) }
         }
-    }
-    if (stickerSheet) Dialog95("Stickers", { stickerSheet = false }, { Btn95({ stickerSheet = false }) { Text("Close") } }) {
-            FlowRow(Modifier.verticalScroll(rememberScrollState())) { for (e in stickers) Btn95({ stickerSheet = false; add(Layer(TextContent(e), width = .25f)) }) { Text(e, style = MaterialTheme.typography.headlineMedium) } }
     }
 }
 

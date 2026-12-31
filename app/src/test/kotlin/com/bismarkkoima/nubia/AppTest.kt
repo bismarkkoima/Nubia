@@ -140,6 +140,56 @@ class LooksAndCollageTest : AppTestBase() {
     }
 }
 
+class StickerTest : AppTestBase() {
+    @Test fun everyStickerOpens() {
+        val book = StickerBook(rule.activity)
+        assertTrue(book.packs.size >= 15)
+        val all = book.packs.flatMap { it.stickers }
+        assertEquals(all.size, all.map { it.id }.toSet().size)
+        for (s in all) {
+            val b = book.picture(s.id)
+            assertNotNull(s.id, b)
+            assertTrue(s.id, maxOf(b!!.width, b.height) >= 300 && b.hasAlpha())
+        }
+        assertNull(book.picture("../stickers/index"))
+        assertNull(book.picture("nope"))
+    }
+
+    @Test fun trayAddsAndStars() {
+        openPhoto()
+        tool("Stickers")
+        rule.onNodeWithContentDescription("Layered flower").performClick()
+        settle()
+        val before = model.shown
+        rule.onNodeWithContentDescription("Next pack").performClick()
+        rule.onNodeWithContentDescription("Puffy dinosaur").performClick()
+        settle()
+        assertNotSame(before, model.shown)
+        rule.onNodeWithTag("packs").performScrollToNode(hasText("Fashion dolls"))
+        rule.onNodeWithText("Fashion dolls").performClick()
+        rule.onNodeWithContentDescription("Zuri").performClick()
+        rule.onNodeWithContentDescription("Star Zuri").performClick()
+        shot("stickers")
+        assertEquals(listOf("groovy/layered-flower", "puffy/puffy-dinosaur", "fashion-dolls/zuri"), (model.active as Layers).layers.map { (it.content as StickerContent).id })
+        rule.onNodeWithTag("packs").performScrollToNode(hasText("Matatu"))
+        rule.onNodeWithText("Matatu").performClick()
+        // Pictures load in the background, several at once.
+        val matatu = model.stickers.packs.first { it.name == "Matatu" }.stickers.take(8)
+        rule.waitUntil(20_000) { matatu.all { model.stickers.cachedThumb(it.id) != null } }
+        shot("stickers-matatu")
+        rule.onNodeWithContentDescription("Starred stickers").performClick()
+        rule.onNodeWithContentDescription("Zuri").assertExists()
+        settle()
+        assertEquals(setOf("fashion-dolls/zuri"), model.store.loadStarred())
+        rule.onNodeWithText("Done").performClick()
+        rule.onNodeWithText("Zuri").assertExists()
+        shot("stickers-layer")
+        rule.onNodeWithContentDescription("Apply").performClick()
+        settle()
+        assertEquals("saved with the edit", model.ops, model.store.loadSteps())
+    }
+}
+
 class EveryToolTest : AppTestBase() {
     @Test fun everyToolOpensAndApplies() {
         openPhoto()

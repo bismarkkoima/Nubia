@@ -8,6 +8,9 @@ interface Assets {
     /** The text drawn on a transparent background, about [width] pixels wide. */
     fun text(content: TextContent, width: Int): Image?
 
+    /** One of the app's stickers, or null when there is none by that name. */
+    fun sticker(id: String): Image? = null
+
     fun lut(id: String): Lut3D? = null
 
     object None : Assets {

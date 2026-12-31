@@ -149,6 +149,10 @@ data class TextContent(
     val text: String, val color: Int = -1, val font: Int = 0, val background: Boolean = false,
 ) : LayerContent
 
+/** One of the app's own stickers, by its name in the sticker index. */
+@Serializable @SerialName("sticker")
+data class StickerContent(val id: String) : LayerContent
+
 /** [width] is the layer's width as a fraction of the canvas width. The rotation is in degrees. */
 @Serializable
 data class Layer(

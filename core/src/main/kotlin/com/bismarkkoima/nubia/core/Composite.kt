@@ -26,6 +26,7 @@ internal fun drawLayer(canvas: Image, layer: Layer, assets: Assets): Image {
     val raw = when (val c = layer.content) {
         is PhotoContent -> assets.photo(c.assetId, (width * 1.5f).toInt().coerceIn(64, 4096))
         is TextContent -> assets.text(c, width.toInt().coerceIn(32, 4096))
+        is StickerContent -> assets.sticker(c.id)
     } ?: return canvas
     // Shrink first with area averaging, because sampling alone would alias.
     val src = if (raw.w > width * 1.4f) raw.resized(max(1, width.roundToInt()), max(1, (raw.h * width / raw.w).roundToInt())) else raw

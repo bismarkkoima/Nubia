@@ -1,0 +1,280 @@
+# Groovy	1975–79
+groovy/layered-flower	Layered flower
+groovy/sunset-stripes	Sunset stripes
+groovy/rainbow-and-clouds	Rainbow and clouds
+groovy/toadstool	Toadstool
+groovy/roller-skate	Roller skate
+groovy/mirror-ball	Mirror ball
+groovy/vinyl-record	Vinyl record
+groovy/camper-van	Camper van
+groovy/peace-flower	Peace flower
+groovy/moth	Moth
+groovy/sleepy-sun	Sleepy sun
+groovy/far-out	Far out
+# Puffy	1979–86
+puffy/puffy-dinosaur	Puffy dinosaur
+puffy/puffy-whale	Puffy whale
+puffy/puffy-strawberry	Puffy strawberry
+puffy/puffy-rainbow	Puffy rainbow
+puffy/puffy-ice-cream	Puffy ice cream
+puffy/puffy-elephant	Puffy elephant
+puffy/puffy-giraffe	Puffy giraffe
+puffy/puffy-star	Puffy star
+puffy/puffy-car	Puffy car
+puffy/puffy-duck	Puffy duck
+puffy/puffy-heart	Puffy heart
+puffy/puffy-saturn	Puffy saturn
+# Scratch & sniff	1977–87
+scratch-sniff/mango-sticker	Mango sticker
+scratch-sniff/pineapple-sticker	Pineapple sticker
+scratch-sniff/popcorn-sticker	Popcorn sticker
+scratch-sniff/banana-sticker	Banana sticker
+scratch-sniff/grape-sticker	Grape sticker
+scratch-sniff/melon-sticker	Melon sticker
+scratch-sniff/coffee-sticker	Coffee sticker
+scratch-sniff/lemon-sticker	Lemon sticker
+scratch-sniff/gold-star	Gold star
+scratch-sniff/full-marks	Full marks
+scratch-sniff/neat-work	Neat work
+scratch-sniff/super-reader	Super reader
+# Prism foil	1982–92
+prism-foil/prism-heart	Prism heart
+prism-foil/prism-star	Prism star
+prism-foil/prism-bolt	Prism bolt
+prism-foil/prism-gem	Prism gem
+prism-foil/prism-moon	Prism moon
+prism-foil/prism-eye	Prism eye
+prism-foil/prism-palms	Prism palms
+prism-foil/prism-rocket	Prism rocket
+prism-foil/prism-lion	Prism lion
+prism-foil/prism-dolphin	Prism dolphin
+prism-foil/prism-cobra	Prism cobra
+prism-foil/prism-crown	Prism crown
+# Gadgets	1979–2007
+gadgets/mixtape	Mixtape
+gadgets/boombox	Boombox
+gadgets/television	Television
+gadgets/beige-computer	Beige computer
+gadgets/floppy-disk	Floppy disk
+gadgets/handheld-game	Handheld game
+gadgets/joystick	Joystick
+gadgets/instant-camera	Instant camera
+gadgets/brick-phone	Brick phone
+gadgets/flip-phone	Flip phone
+gadgets/music-player	Music player
+gadgets/compact-disc	Compact disc
+# Pixels	1985–99
+pixels/pixel-heart	Pixel heart
+pixels/pixel-cherries	Pixel cherries
+pixels/pixel-star	Pixel star
+pixels/pixel-coin	Pixel coin
+pixels/pixel-sword	Pixel sword
+pixels/pixel-potion	Pixel potion
+pixels/pixel-cat	Pixel cat
+pixels/pixel-hourglass	Pixel hourglass
+pixels/pixel-pointer	Pixel pointer
+pixels/pixel-flower	Pixel flower
+pixels/pixel-visitor	Pixel visitor
+pixels/pixel-crown	Pixel crown
+# Neon	1988–97
+neon/squiggle-party	Squiggle party
+neon/alien	Alien
+neon/yin-yang	Yin yang
+neon/eight-ball	Eight ball
+neon/rad	Rad
+neon/check-wave	Check wave
+neon/surf-wave	Surf wave
+neon/lava-lamp	Lava lamp
+neon/cool-shades	Cool shades
+neon/neon-sign	Neon sign
+neon/splat	Splat
+neon/spinning-top	Spinning top
+# Photo booth	1995–2006
+photo-booth/giraffe-heart	Giraffe heart
+photo-booth/zebra-heart	Zebra heart
+photo-booth/cow-star	Cow star
+photo-booth/denim-star	Denim star
+photo-booth/denim-pocket	Denim pocket
+photo-booth/glitter-lips	Glitter lips
+photo-booth/satin-bow	Satin bow
+photo-booth/glitter-star	Glitter star
+photo-booth/glitter-butterfly	Glitter butterfly
+photo-booth/best-friends	Best friends
+photo-booth/heart-eyes-sun	Heart eyes sun
+photo-booth/sparkles	Sparkles
+# Fashion dolls	1998–2008
+fashion-dolls/zuri	Zuri
+fashion-dolls/kezia	Kezia
+fashion-dolls/amina	Amina
+fashion-dolls/lulu	Lulu
+fashion-dolls/lip-gloss	Lip gloss
+fashion-dolls/nail-polish	Nail polish
+fashion-dolls/platform-shoe	Platform shoe
+fashion-dolls/mini-handbag	Mini handbag
+fashion-dolls/secret-diary	Secret diary
+fashion-dolls/tiara	Tiara
+fashion-dolls/butterfly-clips	Butterfly clips
+fashion-dolls/glam-mirror	Glam mirror
+fashion-dolls/perfume	Perfume
+fashion-dolls/diva	Diva
+# Chrome 2000	1997–2004
+chrome-2000/chrome-heart	Chrome heart
+chrome-2000/chrome-star	Chrome star
+chrome-2000/chrome-flare	Chrome flare
+chrome-2000/chrome-butterfly	Chrome butterfly
+chrome-2000/liquid-blob	Liquid blob
+chrome-2000/orbit-globe	Orbit globe
+chrome-2000/tribal-flame	Tribal flame
+chrome-2000/gel-button	Gel button
+chrome-2000/gel-heart	Gel heart
+chrome-2000/gel-flower	Gel flower
+chrome-2000/soap-bubbles	Soap bubbles
+chrome-2000/year-2000	Year 2000
+# Toy box	1975–2005
+toy-box/teddy-bear	Teddy bear
+toy-box/tin-robot	Tin robot
+toy-box/wire-car	Wire car
+toy-box/alphabet-blocks	Alphabet blocks
+toy-box/yo-yo	Yo-yo
+toy-box/rainbow-spring	Rainbow spring
+toy-box/rocking-horse	Rocking horse
+toy-box/marbles	Marbles
+toy-box/paper-kite	Paper kite
+toy-box/snakes-and-ladders	Snakes and ladders
+toy-box/jack-in-the-box	Jack in the box
+toy-box/swirl-lollipop	Swirl lollipop
+toy-box/wooden-train	Wooden train
+toy-box/toy-dinosaur	Toy dinosaur
+toy-box/bubble-wand	Bubble wand
+# Matatu	1985–2010
+matatu/matatu	Matatu
+matatu/pole-pole	Pole pole
+matatu/no-hurry	No hurry
+matatu/twende	Twende
+matatu/ride-of-fame	Ride of fame
+matatu/shield-and-spears	Shield and spears
+matatu/boom-speaker	Boom speaker
+matatu/horn-please	Horn please
+matatu/city-skyline	City skyline
+matatu/express-arrow	Express arrow
+matatu/lion-of-the-road	Lion of the road
+matatu/blessed	Blessed
+# Shop labels	1975–2005
+shop-labels/price-gun-tag	Price gun tag
+shop-labels/half-price-burst	Half price burst
+shop-labels/fruit-label	Fruit label
+shop-labels/banana-boat-label	Banana boat label
+shop-labels/fragile	Fragile
+shop-labels/name-badge	Name badge
+shop-labels/air-mail	Air mail
+shop-labels/barcode	Barcode
+shop-labels/rental-label	Rental label
+shop-labels/quality-seal	Quality seal
+shop-labels/sticky-tape	Sticky tape
+shop-labels/new-flash	New flash
+# Pressed flowers	1980–2005
+pressed-flowers/garden-rose	Garden rose
+pressed-flowers/cream-rose	Cream rose
+pressed-flowers/hibiscus	Hibiscus
+pressed-flowers/white-daisy	White daisy
+pressed-flowers/lucky-clover	Lucky clover
+pressed-flowers/fern	Fern
+pressed-flowers/lavender	Lavender
+pressed-flowers/sunflower	Sunflower
+pressed-flowers/bird-of-paradise	Bird of paradise
+pressed-flowers/hydrangea-bits	Hydrangea bits
+pressed-flowers/acacia	Acacia
+pressed-flowers/aloe	Aloe
+# Old web	1996–2010
+old-web/under-construction	Under construction
+old-web/best-viewed-badge	Best viewed badge
+old-web/hit-counter	Hit counter
+old-web/guestbook	Guestbook
+old-web/away-message	Away message
+old-web/checker-heart	Checker heart
+old-web/scene-skull	Scene skull
+old-web/glitter-name	Glitter name
+old-web/loading-bar	Loading bar
+old-web/fatal-error	Fatal error
+old-web/spinning-mail	Spinning mail
+old-web/star-rating	Star rating
+# Cut-out letters	1976–2004
+cut-out-letters/a	Cut-out A
+cut-out-letters/b	Cut-out B
+cut-out-letters/c	Cut-out C
+cut-out-letters/d	Cut-out D
+cut-out-letters/e	Cut-out E
+cut-out-letters/f	Cut-out F
+cut-out-letters/g	Cut-out G
+cut-out-letters/h	Cut-out H
+cut-out-letters/i	Cut-out I
+cut-out-letters/j	Cut-out J
+cut-out-letters/k	Cut-out K
+cut-out-letters/l	Cut-out L
+cut-out-letters/m	Cut-out M
+cut-out-letters/n	Cut-out N
+cut-out-letters/o	Cut-out O
+cut-out-letters/p	Cut-out P
+cut-out-letters/q	Cut-out Q
+cut-out-letters/r	Cut-out R
+cut-out-letters/s	Cut-out S
+cut-out-letters/t	Cut-out T
+cut-out-letters/u	Cut-out U
+cut-out-letters/v	Cut-out V
+cut-out-letters/w	Cut-out W
+cut-out-letters/x	Cut-out X
+cut-out-letters/y	Cut-out Y
+cut-out-letters/z	Cut-out Z
+cut-out-letters/0	Cut-out 0
+cut-out-letters/1	Cut-out 1
+cut-out-letters/2	Cut-out 2
+cut-out-letters/3	Cut-out 3
+cut-out-letters/4	Cut-out 4
+cut-out-letters/5	Cut-out 5
+cut-out-letters/6	Cut-out 6
+cut-out-letters/7	Cut-out 7
+cut-out-letters/8	Cut-out 8
+cut-out-letters/9	Cut-out 9
+cut-out-letters/bang	Cut-out !
+cut-out-letters/question	Cut-out ?
+cut-out-letters/and	Cut-out &
+# Letter beads	1988–2003
+letter-beads/heart	Bead heart
+letter-beads/star	Bead star
+letter-beads/flower	Bead flower
+letter-beads/a	Bead A
+letter-beads/b	Bead B
+letter-beads/c	Bead C
+letter-beads/d	Bead D
+letter-beads/e	Bead E
+letter-beads/f	Bead F
+letter-beads/g	Bead G
+letter-beads/h	Bead H
+letter-beads/i	Bead I
+letter-beads/j	Bead J
+letter-beads/k	Bead K
+letter-beads/l	Bead L
+letter-beads/m	Bead M
+letter-beads/n	Bead N
+letter-beads/o	Bead O
+letter-beads/p	Bead P
+letter-beads/q	Bead Q
+letter-beads/r	Bead R
+letter-beads/s	Bead S
+letter-beads/t	Bead T
+letter-beads/u	Bead U
+letter-beads/v	Bead V
+letter-beads/w	Bead W
+letter-beads/x	Bead X
+letter-beads/y	Bead Y
+letter-beads/z	Bead Z
+letter-beads/0	Bead 0
+letter-beads/1	Bead 1
+letter-beads/2	Bead 2
+letter-beads/3	Bead 3
+letter-beads/4	Bead 4
+letter-beads/5	Bead 5
+letter-beads/6	Bead 6
+letter-beads/7	Bead 7
+letter-beads/8	Bead 8
+letter-beads/9	Bead 9

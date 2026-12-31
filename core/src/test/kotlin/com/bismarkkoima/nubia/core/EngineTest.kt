@@ -42,6 +42,7 @@ private val circleMask = MaskData.of(Plane(96, 64).also { p ->
 object TestAssets : Assets {
     override fun photo(id: String, side: Int) = if (id == "photo") solid(300, 200, argb(255, 20, 60, 200)) else null
     override fun text(content: TextContent, width: Int) = solid(width, width / 4, content.color)
+    override fun sticker(id: String) = if (id == "heart") solid(120, 90, argb(255, 230, 40, 90)) else null
     override fun lut(id: String) = Lut3D.parse(cube { r, g, b -> Triple(b, g, r) })
 }
 
@@ -61,6 +62,7 @@ val sampleOps: List<EditOp> = listOf(
     Layers(listOf(
         Layer(PhotoContent("photo"), .3f, .3f, .4f, 20f, 80f, BlendMode.SCREEN),
         Layer(TextContent("hi", argb(255, 255, 220, 0)), .6f, .7f, .3f, -15f),
+        Layer(StickerContent("heart"), .8f, .2f, .2f, 10f), Layer(StickerContent("missing")),
     )),
     ColorPop(listOf(NamedColor.RED.pick()), strokes = listOf(stroke)), ColorPop(listOf(NamedColor.GREEN.pick()), shift = 40f, fade = 0f),
     ColorPop(listOf(NamedColor.BLUE.pick()), showMask = true),

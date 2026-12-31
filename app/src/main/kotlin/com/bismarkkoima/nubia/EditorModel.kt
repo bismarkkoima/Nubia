@@ -45,8 +45,17 @@ class EditorModel(app: Application) : AndroidViewModel(app) {
         private set
     var luts by mutableStateOf(emptyList<String>())
         private set
+    fun star(id: String) {
+        starred = if (id in starred) starred - id else starred + id
+        val now = starred
+        viewModelScope.launch(Dispatchers.IO) { saving.withLock { runCatching { store.saveStarred(now) } } }
+    }
+
     /** What the layers tool should ask for as it opens: text, a sticker or a stamp. */
     var layerPrompt by mutableStateOf<String?>(null)
+    val stickers get() = assets.stickers
+    var starred by mutableStateOf(store.loadStarred())
+        private set
     var looks by mutableStateOf(emptyList<Preset>())
         private set
 

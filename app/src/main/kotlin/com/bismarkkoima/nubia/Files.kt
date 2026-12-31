@@ -144,6 +144,12 @@ class Store(private val context: Context) {
         return id
     }
 
+    private val starred = File(context.filesDir, "starred-stickers.txt")
+
+    fun loadStarred(): Set<String> = runCatching { starred.readLines().filter { it.isNotBlank() }.toSet() }.getOrDefault(emptySet())
+
+    fun saveStarred(ids: Set<String>) = replace(starred, ids.joinToString("\n"))
+
     fun loadLooks(): List<Preset> =
         runCatching { PresetCodec.json.decodeFromString(lookList, looks.readText()) }.getOrDefault(emptyList())
 
@@ -290,6 +296,11 @@ class AndroidAssets(private val context: Context, private val store: Store) : As
         if (side > PREVIEW_SIDE) return store.asset(id, side)
         return cache.get(id) ?: store.asset(id, PREVIEW_SIDE)?.also { cache.put(id, it) }
     }
+
+    val stickers by lazy { StickerBook(context) }
+
+    override fun sticker(id: String): Image? =
+        cache.get("sticker:$id") ?: stickers.picture(id)?.toImage()?.also { cache.put("sticker:$id", it) }
 
     override fun text(content: TextContent, width: Int): Image? {
         val text = content.text.take(500)
