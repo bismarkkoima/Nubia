@@ -61,7 +61,7 @@ class EditorModel(app: Application) : AndroidViewModel(app) {
 
     // The photo being edited.
     private var source: Image? = null
-    private var base: Image? = null
+    private var base by mutableStateOf<Image?>(null)
     private var baseSmall: Image? = null
     var before by mutableStateOf<ImageBitmap?>(null)
         private set
@@ -87,6 +87,10 @@ class EditorModel(app: Application) : AndroidViewModel(app) {
     var chosenLook by mutableStateOf<Preset?>(null)
         private set
 
+    /** True while a step that takes more than a moment is being drawn. */
+    var drawing by mutableStateOf(false)
+        private set
+
     private class Draw(val image: Image, val op: EditOp?, val generation: Int)
     private val draws = Channel<Draw>(Channel.CONFLATED)
     @Volatile private var generation = 0
@@ -96,13 +100,17 @@ class EditorModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch(Dispatchers.Default) {
             for (d in draws) {
                 if (d.generation != generation) continue
+                val slow = d.op is Erase || d.op is Expand
                 try {
+                    if (slow) withContext(Dispatchers.Main) { drawing = true }
                     val bmp = (if (d.op == null) d.image else renderer.apply(d.image, d.op)).toBitmap().asImageBitmap()
                     withContext(Dispatchers.Main) { if (d.generation == generation) shown = bmp }
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Throwable) {
                     report("Could not draw the preview", e)
+                } finally {
+                    if (slow) withContext(kotlinx.coroutines.NonCancellable + Dispatchers.Main) { drawing = false }
                 }
             }
         }
@@ -256,7 +264,9 @@ class EditorModel(app: Application) : AndroidViewModel(app) {
         active = op
         val img = (if (dragging) baseSmall else base) ?: return
         // Cropping needs the whole photo in view, with the box drawn on top.
-        draws.trySend(Draw(img, op.takeUnless { it is Crop }, generation))
+        // Matching the photo is too slow to follow a finger, so a mirror image stands in until it lifts.
+        val quick = if (dragging && op is Expand && op.fill == ExpandFill.SMART) op.copy(fill = ExpandFill.MIRROR) else op
+        draws.trySend(Draw(img, quick.takeUnless { it is Crop }, generation))
     }
 
     val baseImage get() = base
@@ -286,6 +296,9 @@ class EditorModel(app: Application) : AndroidViewModel(app) {
         is Selective -> op.points.isEmpty()
         is Background -> op.mask == null && op.strokes.isEmpty()
         is Lut -> op.id.isEmpty()
+        is Erase -> op.strokes.isEmpty()
+        is Expand -> op.left + op.right + op.top + op.bottom == 0f
+        is HeadPose -> op.turn == 0f && op.nod == 0f && op.tilt == 0f
         else -> false
     }
 

@@ -56,6 +56,14 @@ class Renderer(private val assets: Assets = Assets.None) {
         is Digital -> digital(img, op)
         is Pattern -> pattern(img, op)
         is Lut -> lut(img, op, assets)
+        is Bloom -> bloom(img, op)
+        is Halation -> halation(img, op)
+        is Fringe -> fringe(img, op)
+        is Denoise -> denoise(img, op)
+        is Flash -> flash(img, op)
+        is Erase -> erase(img, op)
+        is Expand -> expand(img, op)
+        is HeadPose -> headPose(img, op)
     }
 }
 

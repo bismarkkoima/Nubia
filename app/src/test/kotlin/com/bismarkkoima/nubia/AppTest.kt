@@ -2,6 +2,7 @@ package com.bismarkkoima.nubia
 
 import android.graphics.Bitmap
 import android.net.Uri
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.lifecycle.ViewModelProvider
@@ -127,7 +128,7 @@ class LooksAndCollageTest : AppTestBase() {
         val store = Store(rule.activity)
         val img = store.begin(photo("s.png"))
         assertEquals(900 to 1100, img.w to img.h)
-        for (p in builtInLooks) assertEquals(p, PresetCodec.parse(readQr(writeQr(p)!!)!!))
+        for (p in builtInLooks) assertEquals(p.name, p, readQr(writeQr(p)!!)?.let { PresetCodec.parse(it) })
         val qr = File(rule.activity.cacheDir, "q.png")
         qr.outputStream().use { writeQr(builtInLooks[0])!!.toBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
         val f = File(rule.activity.cacheDir, "p.json").apply { writeText(PresetCodec.toJson(builtInLooks[1])) }
@@ -198,11 +199,11 @@ class EveryToolTest : AppTestBase() {
         val names = listOf("Details", "Curves", "White balance", "Rotate", "Perspective", "Fit to size", "Background", "Layers", "Selective", "Brush",
             "Healing", "HDR", "Glow", "Tonal contrast", "Film", "Vintage", "Retro", "Grunge", "Black & white", "Noir", "Lens blur", "Vignette", "Frames",
             "Dehaze", "Colour mixer", "Colour grade", "LUTs", "Portrait", "Drama", "Digital 95", "Pixels", "JPEG crush", "Tube screen", "Glitch", "Window frame",
-            "Stamp frame", "Patterns")
+            "Stamp frame", "Patterns", "Bloom", "Halation", "Chromatic aberration", "Denoise", "Flash camera", "Erase", "Expand", "Head pose")
         for (n in names) {
             tool(n)
             assertNotNull(n, model.active)
-            if (n in setOf("Curves", "Colour grade", "Window frame", "Digital 95")) shot("tool-${n.replace(' ', '-')}")
+            if (n in setOf("Curves", "Colour grade", "Window frame", "Digital 95", "Flash camera", "Expand", "Head pose", "Halation")) shot("tool-${n.replace(' ', '-')}")
             rule.onNodeWithContentDescription("Cancel").performClick()
             settle()
         }
@@ -257,6 +258,57 @@ class EditingTest : AppTestBase() {
         tool("Healing")
         photoView.performTouchInput { click(center) }
         assertEquals(1, (model.active as Heal).strokes.size)
+    }
+
+    @Test fun curvePresetsAndMask() {
+        openPhoto()
+        tool("Curves")
+        rule.onNodeWithText("Presets").performClick()
+        rule.onNodeWithTag("curve presets").performScrollToNode(hasText("Lagoon 2"))
+        rule.onNodeWithText("Lagoon 2").performClick()
+        shot("curve-presets")
+        val lagoon = curvePresets.first { it.name == "Lagoon 2" }.curves
+        assertEquals(lagoon, model.active)
+        rule.onNodeWithText("Masking").performClick()
+        photoView.performTouchInput { swipe(centerLeft + androidx.compose.ui.geometry.Offset(150f, 0f), center, 300) }
+        shot("curve-mask")
+        assertEquals(1, (model.active as Curves).strokes.size)
+        rule.onNodeWithText("Presets").performClick()
+        rule.onNodeWithTag("curve presets").performScrollToNode(hasText("Faded"))
+        rule.onNodeWithText("Faded").performClick()
+        assertEquals("the mask stays when the preset changes", 1, (model.active as Curves).strokes.size)
+        rule.onNodeWithText("Channel").performClick()
+        rule.onNodeWithContentDescription("Hide histogram").performClick()
+        rule.onNodeWithContentDescription("Show histogram").assertExists()
+        rule.onNodeWithContentDescription("Apply").performClick()
+        settle()
+        assertEquals(model.ops, model.store.loadSteps())
+    }
+
+    @Test fun eraseExpandAndFlash() {
+        openPhoto()
+        tool("Erase")
+        // The sun in the test picture.
+        val sun = androidx.compose.ui.geometry.Offset(.7f, .25f)
+        rule.runOnUiThread { model.update(Erase(listOf(Stroke(listOf(sun.x, sun.y), .12f)))) }
+        settle()
+        rule.waitUntil(20_000) { model.shown!!.asAndroidBitmap().let { it.getPixel((it.width * .7f).toInt(), (it.height * .25f).toInt()) and 255 } < 180 }
+        shot("erase")
+        photoView.performTouchInput { click(center) }
+        assertEquals(2, (model.active as Erase).strokes.size)
+        rule.onNodeWithContentDescription("Cancel").performClick()
+        settle()
+        tool("Expand")
+        rule.onNodeWithText("Left and right").performClick()
+        rule.waitUntil(20_000) { model.shown!!.width > 1100 && !model.drawing }
+        shot("expand")
+        rule.onNodeWithContentDescription("Apply").performClick()
+        settle()
+        assertEquals(1, model.ops.size)
+        tool("Flash camera")
+        rule.onNodeWithText("Bubblegum").performClick()
+        photoView.performTouchInput { swipe(center, center + androidx.compose.ui.geometry.Offset(0f, 120f), 200) }
+        assertTrue((model.active as Flash).let { it.style == 2 && it.y > .45f })
     }
 
     @Test fun layersDrawText() {

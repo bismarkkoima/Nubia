@@ -178,7 +178,12 @@ fun curveLut(points: List<CurvePoint>): FloatArray {
 internal fun curves(img: Image, op: Curves): Image {
     val all = curveLut(op.rgb)
     val ch = arrayOf(curveLut(op.red), curveLut(op.green), curveLut(op.blue))
-    return img.mapRgb { c, _, _ -> for (i in 0..2) c[i] = all[to8(ch[i][to8(c[i])])] }
+    val mask = if (op.strokes.isEmpty()) null else
+        strokeMask(op.strokes, img.w, img.h, if (op.strokes[0].erase) Plane(1, 1, floatArrayOf(1f)) else null)
+    return img.mapRgb { c, x, y ->
+        val m = mask?.at(x, y, img.w, img.h) ?: 1f
+        for (i in 0..2) c[i] = mix(c[i], all[to8(ch[i][to8(c[i])])], m)
+    }
 }
 
 /** Each point affects its circle, most where the colour is close to the colour under the point. */

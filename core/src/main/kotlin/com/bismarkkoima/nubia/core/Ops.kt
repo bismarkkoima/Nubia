@@ -28,6 +28,8 @@ val straightCurve = listOf(CurvePoint(0f, 0f), CurvePoint(1f, 1f))
 data class Curves(
     val rgb: List<CurvePoint> = straightCurve, val red: List<CurvePoint> = straightCurve,
     val green: List<CurvePoint> = straightCurve, val blue: List<CurvePoint> = straightCurve,
+    /** Where the curves show. Empty means the whole photo, and starting with an erasing stroke means all but the strokes. */
+    val strokes: List<Stroke> = emptyList(),
 ) : EditOp
 
 @Serializable @SerialName("wb")
@@ -248,13 +250,51 @@ data class Pattern(
 @Serializable @SerialName("lut")
 data class Lut(val id: String, val strength: Float = 100f) : EditOp
 
+/** Light spreading from bright areas. [reach] is how far down from white an area still counts as bright. */
+@Serializable @SerialName("bloom")
+data class Bloom(val amount: Float = 55f, val size: Float = 50f, val reach: Float = 45f, val warmth: Float = 10f) : EditOp
+
+@Serializable @SerialName("halation")
+data class Halation(val amount: Float = 65f, val size: Float = 45f, val reach: Float = 45f, val amber: Float = 25f) : EditOp
+
+/** Chromatic aberration. With [shift] the colours part along [angle] everywhere, and without it outward from the middle. */
+@Serializable @SerialName("fringe")
+data class Fringe(val amount: Float = 35f, val shift: Boolean = false, val angle: Float = 0f) : EditOp
+
+@Serializable @SerialName("denoise")
+data class Denoise(val smooth: Float = 50f, val color: Float = 60f, val detail: Float = 25f) : EditOp
+
+@Serializable @SerialName("flash")
+data class Flash(
+    val style: Int = 0, val strength: Float = 60f, val falloff: Float = 50f, val look: Float = 85f, val crisp: Float = 35f,
+    val x: Float = .5f, val y: Float = .42f,
+) : EditOp
+
+@Serializable @SerialName("erase")
+data class Erase(val strokes: List<Stroke> = emptyList()) : EditOp
+
+@Serializable
+enum class ExpandFill(val label: String) { SMART("Match the photo"), MIRROR("Mirror"), COLOR("Colour") }
+
+/** Adds room on each side. At 100 a side grows by half the photo. */
+@Serializable @SerialName("expand")
+data class Expand(
+    val left: Float = 20f, val right: Float = 20f, val top: Float = 20f, val bottom: Float = 20f,
+    val fill: ExpandFill = ExpandFill.SMART, val color: Int = -1,
+) : EditOp
+
+@Serializable @SerialName("headpose")
+data class HeadPose(
+    val turn: Float = 0f, val nod: Float = 0f, val tilt: Float = 0f, val size: Float = 40f, val x: Float = .5f, val y: Float = .4f,
+) : EditOp
+
 /** Whether a step makes sense on another photo, and so may be part of a preset. */
 val EditOp.transferable: Boolean
     get() = when (this) {
         is Tune, is Details, is Curves, is WhiteBalance, is Hdr, is Glow, is TonalContrast, is Film, is Vintage,
         is Retro, is Grunge, is BlackWhite, is Vignette, is LensBlur, is Frame, is FitCanvas, is ColorPop, is ColorMix, is ColorGrade, is Dehaze, is Portrait,
-        is Digital, is Pattern -> true
-        is Crop, is Rotate, is Perspective, is Selective, is Brush, is Heal, is Layers, is Background, is Lut -> false
+        is Digital, is Pattern, is Bloom, is Halation, is Fringe, is Denoise, is Flash, is Expand -> true
+        is Crop, is Rotate, is Perspective, is Selective, is Brush, is Heal, is Layers, is Background, is Lut, is Erase, is HeadPose -> false
     }
 
 val EditOp.title: String
@@ -291,6 +331,14 @@ val EditOp.title: String
         is Digital -> "Digital 95"
         is Pattern -> "Pattern"
         is Lut -> "LUT"
+        is Bloom -> "Bloom"
+        is Halation -> "Halation"
+        is Fringe -> "Chromatic aberration"
+        is Denoise -> "Denoise"
+        is Flash -> "Flash camera"
+        is Erase -> "Erase"
+        is Expand -> "Expand"
+        is HeadPose -> "Head pose"
     }
 
 /** A slider: its range, its value now, and how to get the step with another value. */
@@ -405,5 +453,42 @@ fun EditOp.params(): List<Param> = when (this) {
     is Pattern -> listOf(amount("Size", scale) { copy(scale = it) }) +
         if (behind) emptyList() else listOf(amount("Opacity", opacity) { copy(opacity = it) })
     is Lut -> listOf(amount("Strength", strength) { copy(strength = it) })
-    is ColorMix, is Curves, is Crop, is Selective, is Heal, is Layers -> emptyList()
+    is Bloom -> listOf(
+        amount("Bloom", amount) { copy(amount = it) },
+        amount("Size", size) { copy(size = it) },
+        amount("Reach", reach) { copy(reach = it) },
+        signed("Warmth", warmth) { copy(warmth = it) },
+    )
+    is Halation -> listOf(
+        amount("Halation", amount) { copy(amount = it) },
+        amount("Size", size) { copy(size = it) },
+        amount("Reach", reach) { copy(reach = it) },
+        amount("Amber", amber) { copy(amber = it) },
+    )
+    is Fringe -> listOf(signed("Amount", amount) { copy(amount = it) }) +
+        if (shift) listOf(Param("Angle", -90f, 90f, angle) { copy(angle = it) }) else emptyList()
+    is Denoise -> listOf(
+        amount("Noise", smooth) { copy(smooth = it) },
+        amount("Colour noise", color) { copy(color = it) },
+        amount("Keep detail", detail) { copy(detail = it) },
+    )
+    is Flash -> listOf(
+        amount("Flash", strength) { copy(strength = it) },
+        amount("Falloff", falloff) { copy(falloff = it) },
+        amount("Camera look", look) { copy(look = it) },
+        amount("Crispness", crisp) { copy(crisp = it) },
+    )
+    is Expand -> listOf(
+        amount("Left", left) { copy(left = it) },
+        amount("Right", right) { copy(right = it) },
+        amount("Top", top) { copy(top = it) },
+        amount("Bottom", bottom) { copy(bottom = it) },
+    )
+    is HeadPose -> listOf(
+        signed("Turn", turn) { copy(turn = it) },
+        signed("Nod", nod) { copy(nod = it) },
+        signed("Tilt", tilt) { copy(tilt = it) },
+        amount("Head size", size) { copy(size = it) },
+    )
+    is ColorMix, is Curves, is Crop, is Selective, is Heal, is Erase, is Layers -> emptyList()
 }

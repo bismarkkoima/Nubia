@@ -262,10 +262,15 @@ fun writeQr(p: Preset, size: Int = 900): Image? = runCatching {
     Image(m.width, m.height, IntArray(m.width * m.height) { if (m[it % m.width, it / m.width]) 0xFF000000.toInt() else -1 })
 }.getOrNull()
 
-fun readQr(img: Image): String? = runCatching {
-    val bits = BinaryBitmap(HybridBinarizer(RGBLuminanceSource(img.w, img.h, img.px)))
-    QRCodeReader().decode(bits, mapOf(DecodeHintType.TRY_HARDER to true)).text
-}.getOrNull()
+/** The reader misses some good codes at some sizes, so it gets a few tries. */
+fun readQr(img: Image): String? {
+    fun attempt(i: Image, hint: DecodeHintType): String? = runCatching {
+        QRCodeReader().decode(BinaryBitmap(HybridBinarizer(RGBLuminanceSource(i.w, i.h, i.px))), mapOf(hint to true)).text
+    }.getOrNull()
+    attempt(img, DecodeHintType.TRY_HARDER)?.let { return it }
+    for (side in intArrayOf(1000, 700, 480)) if (side < img.maxSide) attempt(img.fittedTo(side), DecodeHintType.TRY_HARDER)?.let { return it }
+    return attempt(img, DecodeHintType.PURE_BARCODE)
+}
 
 val fontNames = listOf("Sans", "Bold", "Serif", "Mono", "Script", "Condensed", "Pixel")
 const val PIXEL_FONT = 6

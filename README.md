@@ -7,9 +7,11 @@ A photo editor for Android 10 and later, by bismarkkoima. It has the tool set of
 - **Colour pop:** keeps the colours you choose and turns the rest grey. Choose from eight named colours, or tap one on the
   photo. It can also recolour, boost or swap the selection, show its mask, and be corrected with a brush.
 - **Colour:** an eight-colour mixer, three-way colour grading, and 3D .cube LUT import
-- **Refine:** tune image, details, dehaze, tonal contrast, curves, white balance, lens blur, vignette
-- **Fix:** selective, brush, healing, portrait, crop, rotate, perspective
-- **Style:** HDR, drama, glow, film, vintage, retro, grunge, black & white, noir
+- **Refine:** tune image, details, dehaze, denoise, tonal contrast, curves, white balance, lens blur, vignette
+- **Curves:** four channels over a live histogram, 24 presets shown on your own photo, and a brush to choose where the curve shows
+- **Fix:** selective, brush, healing, erase, expand, head pose, portrait, crop, rotate, perspective
+- **Flash camera:** the look of a small digital camera with its flash on, in six styles. Drag the flash onto a face.
+- **Style:** HDR, drama, glow, bloom, halation, chromatic aberration, film, vintage, retro, grunge, black & white, noir
 - **Retro 95:** 16 colours, 1-bit, handheld, pixels, JPEG crush, tube screen, glitch, desktop-window and postage-stamp frames
 - **Stickers:** 311 original stickers in 23 packs, in the styles of 1975 to 2010. Most are rendered in 3D with real light and
   materials: glam, dolls, gadgets, glossy aero, scrapbook, toys, rhinestones, chrome and foil balloons. Others are flat prints: matatu
@@ -54,5 +56,7 @@ and brands on the stickers are invented. The lettering uses fonts under the SIL 
 ## Limits
 
 - Exports are at most 4096 pixels on the long side, before frames or padding.
+- Erase and Expand copy from the rest of the photo. They do not invent new things, so they work best on sky, walls, sand and plants.
+- Head pose bends the photo and suits small turns only.
 - Automatic subject finding works on people only.
 - Google's ML Kit, which finds people, runs on the phone but may send usage statistics to Google.

@@ -74,7 +74,10 @@ val sampleOps: List<EditOp> = listOf(
     Frame(FrameStyle.STAMP), Frame(FrameStyle.WINDOW),
     Background(circleMask, mode = BackgroundMode.BLUR), Background(circleMask, mode = BackgroundMode.GRAY),
     Background(circleMask, mode = BackgroundMode.PHOTO, assetId = "photo"), Background(circleMask, mode = BackgroundMode.TRANSPARENT),
-)
+    curvePresets[7].curves, curvePresets[2].curves.copy(strokes = listOf(stroke.copy(size = .2f))),
+    Bloom(80f), Halation(90f), Fringe(80f), Fringe(60f, true, 30f), Denoise(), Erase(listOf(Stroke(listOf(.35f, .5f, .35f, .6f), .17f))),
+    Expand(), Expand(0f, 60f, 0f, 0f, ExpandFill.MIRROR), HeadPose(80f, 40f, 30f, 30f, .35f, .55f),
+) + flashGrades.indices.map { Flash(it) }
 
 class EngineTest {
     private val r = Renderer(TestAssets)
@@ -86,7 +89,7 @@ class EngineTest {
     }
 
     @Test fun `every kind of step is sampled and changes the picture`() {
-        assertEquals(32, sampleOps.map { it::class }.toSet().size)
+        assertEquals(40, sampleOps.map { it::class }.toSet().size)
         val s = scene(240, 160)
         for (op in sampleOps) { val o = r.apply(s, op); assertTrue(o.w != s.w || o.h != s.h || !o.px.contentEquals(s.px), op.title) }
     }
@@ -98,6 +101,7 @@ class EngineTest {
             Glow(0f), TonalContrast(0f, 0f, 0f), Film(0, 0f, 0f), Vintage(0, 0f, 0f), Retro(0, 0f, 0f, 0f), Grunge(0, 0f, 0f),
             ColorPop(), ColorPop(listOf(NamedColor.RED.pick()), fade = 0f), ColorMix(), ColorGrade(), Dehaze(0f), Portrait(0f, 0f), Digital(amount = 0f),
             Pattern(opacity = 0f), Lut("swap", 0f), Vignette(outer = 0f), LensBlur(blur = 0f), Layers(), Background(),
+            Bloom(0f), Halation(0f), Fringe(0f), Denoise(0f, 0f), Flash(0, 0f, 0f, 0f, 0f), Erase(), Expand(0f, 0f, 0f, 0f), HeadPose(),
         )
         for (op in neutral) {
             val o = r.apply(s, op)
@@ -146,6 +150,103 @@ class EngineTest {
         val o = r.apply(s, Heal(listOf(Stroke(listOf(206f / 400, 146f / 300), .05f))))
         for (y in 135..157) for (x in 195..217) assertTrue(abs(o.red(x, y) - (120 + x / 10)) < 8, "spot left at $x,$y: ${o.red(x, y)}")
         assertEquals(s.px[0], o.px[0])
+    }
+
+    private fun Image.rgb(x: Int, y: Int) = px[y * w + x].let { Triple((it shr 16) and 255, (it shr 8) and 255, it and 255) }
+
+    @Test fun `erasing takes out a large object and leaves the rest`() {
+        val s = scene(960, 640)
+        val clean = Image(960, 640).also { o -> s.px.copyInto(o.px) }
+        // A bright block, standing partly on the hills and partly in the sky.
+        for (y in 330..520) for (x in 600..720) s.px[y * 960 + x] = argb(255, 250, 20, 240)
+        val o = r.apply(s, Erase(listOf(Stroke(listOf(660f / 960, 350f / 640, 660f / 960, 500f / 640), .1f))))
+        var left = 0
+        for (y in 300..550) for (x in 570..750) {
+            val (a, g, b) = o.rgb(x, y)
+            if (a - g > 60 && b - g > 60) left++
+        }
+        assertEquals(0, left)
+        var d = 0L
+        for (y in 330..520) for (x in 600..720) d += abs(o.rgb(x, y).second - clean.rgb(x, y).second)
+        assertTrue(d / (190.0 * 120) < 30, "the fill is ${d / (190.0 * 120)} away from what was there")
+        assertEquals(s.px[0], o.px[0])
+        assertEquals(s.px[639 * 960 + 959], o.px[639 * 960 + 959])
+        // With everything painted there is nothing to copy.
+        assertContentEquals(s.px, r.apply(s, Erase(listOf(Stroke(listOf(.5f, .5f), 1f)))).px)
+        assertEquals(6, r.apply(solid(6, 6, -1), Erase(listOf(stroke))).w)
+    }
+
+    @Test fun `expanding keeps the photo and carries it on`() {
+        val s = scene(480, 320)
+        for (f in ExpandFill.entries) {
+            val o = r.apply(s, Expand(50f, 0f, 20f, 0f, f, argb(255, 1, 2, 3)))
+            assertEquals(600 to 352, o.w to o.h)
+            assertEquals(s.px[200 * 480 + 240], o.px[232 * 600 + 360])
+        }
+        assertEquals(argb(255, 1, 2, 3), r.apply(s, Expand(fill = ExpandFill.COLOR, color = argb(255, 1, 2, 3))).px[0])
+        val o = r.apply(s, Expand(50f, 0f, 0f, 0f))
+        val sky = o.rgb(40, 20)
+        val ground = o.rgb(40, 300)
+        assertTrue(sky.third > sky.first && ground.second > ground.third, "sky $sky, ground $ground")
+    }
+
+    @Test fun `denoise clears noise and keeps an edge`() {
+        val rnd = kotlin.random.Random(2)
+        val s = Image(400, 200).also { for (i in it.px.indices) {
+            fun n(v: Int) = v + rnd.nextInt(-14, 15)
+            val v = if (i % 400 < 200) 70 else 180; it.px[i] = argb(255, n(v), n(v), n(v)) } }
+        val o = r.apply(s, Denoise(70f, 80f, 0f))
+        fun rough(i: Image): Double { var d = 0.0; for (y in 20..180) for (x in 20..150) d += abs(i.rgb(x, y).second - 70); return d / (161 * 131) }
+        assertTrue(rough(o) < rough(s) * .4, "${rough(s)} to ${rough(o)}")
+        assertTrue(o.red(203, 100) - o.red(196, 100) > 85)
+    }
+
+    @Test fun `light effects stay near the light and have the right colour`() {
+        val s = solid(600, 400, argb(255, 20, 20, 20))
+        for (y in 180..220) for (x in 280..320) s.px[y * 600 + x] = -1
+        val h = r.apply(s, Halation(100f)).rgb(326, 200)
+        assertTrue(h.first > h.second + 30 && h.second >= h.third, "$h")
+        val b = r.apply(s, Bloom(100f, warmth = 0f))
+        assertTrue(b.red(330, 200) > 45 && b.red(330, 200) > b.red(400, 200), "${b.red(330, 200)} ${b.red(400, 200)}")
+        assertTrue(b.red(5, 5) < 26)
+        val f = r.apply(s, Fringe(100f, true))
+        assertTrue(f.rgb(322, 200).first > 200 && f.rgb(322, 200).third < 60, "red is pushed right")
+    }
+
+    @Test fun `flash lights the middle and darkens the surroundings`() {
+        val s = solid(300, 400, argb(255, 140, 110, 95))
+        val o = r.apply(s, Flash())
+        assertTrue(o.red(150, 168) > 165 && o.red(5, 395) < 110, "${o.red(150, 168)} ${o.red(5, 395)}")
+        assertTrue(o.red(150, 168) < 250, "skin keeps its tone")
+    }
+
+    @Test fun `head pose moves the face one way and nothing outside it`() {
+        val s = Image(400, 400).also { for (i in it.px.indices) it.px[i] = argb(255, i % 400 * 255 / 400, 0, 0) }
+        for (t in listOf(-100f, 100f)) for (k in listOf(-100f, 100f)) {
+            val o = r.apply(s, HeadPose(turn = t, tilt = k * 0, x = .5f, y = .5f))
+            assertEquals(s.px[3], o.px[3])
+            val row = (0 until 400).map { o.red(it, 200) }
+            assertTrue(row.zipWithNext().all { (a, b) -> b >= a }, "the picture folds over itself")
+            assertTrue((row[200] - s.red(200, 200)) * t < 0)
+        }
+    }
+
+    @Test fun `curve presets differ, never run backwards, and can be masked`() {
+        assertEquals(curvePresets.size, curvePresets.map { it.name }.toSet().size)
+        assertEquals(curvePresets.size, curvePresets.map { it.curves }.toSet().size)
+        for (p in curvePresets) for (c in listOf(p.curves.rgb, p.curves.red, p.curves.green, p.curves.blue))
+            assertTrue(curveLut(c).toList().zipWithNext().all { (a, b) -> b >= a - 1e-4f }, p.name)
+        val s = solid(200, 100, argb(255, 90, 90, 90))
+        val at = Stroke(listOf(.25f, .5f), .1f)
+        val c = curvePresets[3].curves
+        val only = r.apply(s, c.copy(strokes = listOf(at)))
+        assertTrue(only.red(50, 50) > 100 && only.red(150, 50) == 90)
+        val but = r.apply(s, c.copy(strokes = listOf(at.copy(erase = true))))
+        assertTrue(but.red(50, 50) == 90 && but.red(150, 50) > 100)
+        assertTrue((PresetCodec.fromEdit("x", listOf(c.copy(strokes = listOf(at))))!!.ops[0] as Curves).strokes.isEmpty())
+        val h = histogram(s)
+        assertEquals(1f, h[0][90])
+        assertTrue(h.all { a -> a.all { it in 0f..1f } } && h[1][200] == 0f)
     }
 
     @Test fun `cut out keeps the subject and later strokes win`() {
